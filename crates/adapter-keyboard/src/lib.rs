@@ -1,6 +1,7 @@
 //! Devices whose buttons arrive as key chords (`profiles/devices/*.toml`, `[device.button]`), the
 //! low-level hook that catches them (ADR-0005), and the thread that sends Mujina's keys.
 
+pub mod checks;
 mod custom;
 mod profile;
 
@@ -20,6 +21,9 @@ pub use custom::{OWN_BUTTON, OWN_ID, OwnButton, own_chord};
 pub use profile::{ChordProfile, builtin, wildcard_match};
 #[cfg(windows)]
 pub use runtime::{KeyboardRuntime, KeyboardSender, RUNTIME, plugins};
+
+/// What Mujina Settings shows of this crate, by language. The profiles bring no translations.
+pub const CATALOGS: &[(&str, &str)] = &[("de", include_str!("../lang/de.po"))];
 
 /// How many buttons of one device the hook catches; a profile with more is refused.
 pub const MAX_BUTTONS: usize = 8;

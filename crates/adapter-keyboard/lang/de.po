@@ -1,0 +1,13 @@
+# German texts of mujina-adapter-keyboard that Mujina Settings shows. Compiled in (CATALOGS);
+# `cargo xtask i18n-check` lists what is missing.
+msgid ""
+msgstr ""
+"Project-Id-Version: Mujina\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Device button"
+msgstr "Gerätetaste"

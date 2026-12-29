@@ -74,7 +74,10 @@ impl Adapters {
                 .runtime
                 .checks(&self.settings.settings.launcher.options),
         );
-        checks.extend(self.device_runtime.checks());
+        checks.extend(
+            self.device_runtime
+                .checks(&self.settings.settings.active_device()),
+        );
         checks
     }
 }

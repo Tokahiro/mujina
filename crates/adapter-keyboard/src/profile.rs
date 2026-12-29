@@ -20,6 +20,7 @@ struct ProfileFile {
     name: String,
     #[serde(rename = "match")]
     matcher: MatcherFile,
+    companion: Option<String>,
     buttons: Vec<ButtonFile>,
 }
 
@@ -61,6 +62,8 @@ pub struct ChordProfile {
     name: String,
     manufacturer: String,
     product: String,
+    /// The program that sends the buttons' keys, by its file name.
+    companion: Option<String>,
     buttons: Vec<(ButtonSpec, TriggerChord)>,
 }
 
@@ -111,6 +114,7 @@ impl ChordProfile {
             name: file.name,
             manufacturer: file.matcher.manufacturer,
             product: file.matcher.product,
+            companion: file.companion,
             buttons,
         })
     }
@@ -176,6 +180,15 @@ pub fn builtin() -> &'static [ChordProfile] {
             .collect()
     });
     &PROFILES
+}
+
+/// The companion software of the built-in profile `id`.
+pub fn companion_of(id: &str) -> Option<&'static str> {
+    builtin()
+        .iter()
+        .find(|profile| profile.id == id)?
+        .companion
+        .as_deref()
 }
 
 /// Case-insensitive match where `*` stands for any run of characters.

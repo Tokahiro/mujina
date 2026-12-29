@@ -41,8 +41,9 @@ pub trait DeviceRuntime: Sync {
     /// On the agent's main thread, even with no button mapped; what it starts ends with the parts.
     fn start(&self, device: &DeviceSelection) -> PortResult<DeviceParts>;
 
-    /// What `doctor` should look at, e.g. the device's own software that also reacts to a button.
-    fn checks(&self) -> Vec<Box<dyn Check>> {
+    /// What `doctor` should look at for `device`, none while the button is switched off: e.g. the
+    /// device's own software, which sends the button's keys or also reacts to it.
+    fn checks(&self, _device: &DeviceSelection) -> Vec<Box<dyn Check>> {
         Vec::new()
     }
 

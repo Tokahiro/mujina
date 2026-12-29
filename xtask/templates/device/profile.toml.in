@@ -3,6 +3,8 @@
 # TODO: which companion software sends the buttons' keys, and anything worth knowing about it.
 id = "@ID@"
 name = "@NAME@"
+# TODO: the companion software's program, so that `mujinactl doctor` says when it does not run.
+# companion = "Companion.exe"
 
 # Compared with the system's SMBIOS strings, case-insensitively; `*` matches anything.
 # TODO: the two strings `mujinactl doctor` prints after "device:". Until then no machine matches.
