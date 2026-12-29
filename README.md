@@ -24,8 +24,8 @@ Windows wants, and starts Steam.
 - Settings for touch and controller, in English and German
 
 Mujina is tested only on the OneXPlayer 3, whose button needs OneXConsole running. On another
-handheld, you can teach it an extra button that sends a key combination. It can start another
-launcher, but the Wi-Fi icon, the overlay and the "game is starting" screen need Steam.
+handheld, you can teach it an extra button that sends a key combination. Mujina can start
+another launcher, but the Wi-Fi icon, the overlay and the "game is starting" screen need Steam.
 
 I wrote Mujina because I wanted my OneXPlayer 3 to work like SteamOS. It is heavily inspired by
 [AnyFSE] and [OmniConsole]. I recommend AnyFSE for most people: more people use it, it supports more
@@ -38,7 +38,8 @@ launchers and devices, and it is more mature.
   event. Only when Steam starts or changes does it try to reach Steam, for two minutes at most.
 - No code injected into another program's process, no driver and no Windows service. For the Wi-Fi
   icon, Steam's menus and the "game is starting" screen, Mujina runs small scripts in Steam's
-  interface, through Steam's debugging port. [SECURITY.md](SECURITY.md#while-running) has the risk and the off switch.
+  interface, through Steam's debugging port. [SECURITY.md](SECURITY.md#while-running) has the risk
+  and the off switch.
 - One file to install, with nothing else to download.
 
 ## Installation
@@ -51,8 +52,8 @@ Elsewhere, the [Xbox Full Screen Experience Tool] can unlock it, but read its wa
 1. Download `Mujina-Setup-vX.Y.Z.exe` from the [latest release] and run it. If SmartScreen warns,
    choose "More info", then "Run anyway".
 2. Choose "Install". Windows asks for administrator rights once.
-3. Enter Xbox mode. Steam opens. For the same at every start, turn on "Enter Xbox mode on startup" in
-   the Xbox mode settings.
+3. Enter Xbox mode. Steam opens. To start like this every time, turn on "Enter Xbox mode on startup"
+   in the Xbox mode settings.
 
 To update, run a newer Setup. To uninstall, open Mujina Settings > System and choose "Remove Mujina".
 
