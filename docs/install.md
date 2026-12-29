@@ -1,6 +1,17 @@
 # Installing Mujina
 
-The short version is in the [README](../README.md#install). This page has the details.
+The short version is in the [README](../README.md#installation). This page has the details.
+
+## Which PCs can use it
+
+Mujina needs an x64 PC with Windows 11 24H2 or later, and a Windows that lets you choose the home app
+of Xbox mode. Look for *Choose home app* under *Settings → Gaming → Xbox mode*. Microsoft offers it on
+gaming handhelds; other PCs have only a switch that turns Xbox mode on, and in some markets there is no
+Xbox mode at all
+([Microsoft](https://support.microsoft.com/en-us/servicing/os/windows/docs/2025/10/windows-gaming-full-screen-experience)).
+Where the choice is missing, the
+[Xbox Full Screen Experience Tool](https://github.com/8bit2qubit/XboxFullScreenExperienceTool) can
+unlock it. It is not part of Mujina and changes Windows deeply, so read its warning first.
 
 ## Developer Mode
 

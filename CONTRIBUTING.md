@@ -44,6 +44,9 @@
    cargo clippy --locked --workspace --all-targets --all-features --target x86_64-unknown-linux-gnu -- -D warnings
    ```
 
+   `cargo xtask package` builds the unsigned package. It runs only on Windows and needs the
+   Windows SDK (`makepri`, `makeappx`).
+
    `i18n-check` builds slint-tr-extractor, of the Slint version in `Cargo.lock`, into
    `target/tools` the first time. [cargo-deny](https://github.com/EmbarkStudios/cargo-deny) is
    installed once with `cargo install --locked cargo-deny`.
@@ -133,7 +136,8 @@ Only the maintainer can push a `v*` tag, and pushing one is the decision to rele
    CHANGELOG entry, and that CI passed on `main` for exactly this commit (it waits up to 45
    minutes for a CI run still going); then it builds, signs and publishes the release.
 
-A tag on a commit CI has not passed on `main` fails in `preflight`, before anything is built.
+A tag on a commit CI has not passed on `main` fails in `preflight`, before anything is built. So
+does a tag on a commit that changes only documentation, because CI skips the build there.
 Move it to the right commit: `git push origin :refs/tags/vX.Y.Z`, then
 `git tag -fa vX.Y.Z <commit> -m "Mujina X.Y.Z"` and push it again.
 

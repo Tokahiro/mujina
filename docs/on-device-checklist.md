@@ -267,7 +267,7 @@ press, and the agent's `cost:` line after an idle session.
 - [ ] Switching a setting answers at once, also while Steam runs; Status and System show
       "Checking…" briefly on entry, then the results
 - [ ] Copy (mouse and controller) puts the value on the clipboard
-- [ ] Another launcher: arguments with spaces in quotes (e.g. `--config "C:My Games.cfg"`)
+- [ ] Another launcher: arguments with spaces in quotes (e.g. `--config "C:\My Games\a.cfg"`)
       survive saving and reopening the Setup page
 - [ ] Help: the log shows the newest lines first and "Open" opens the data folder; About shows
       the version and the "Made with Slint" badge; the language switches at once
@@ -301,14 +301,16 @@ press, and the agent's `cost:` line after an idle session.
 
 ## Languages
 
-- [ ] On a German Windows, Mujina Settings and Mujina Setup show German texts: menu, pages,
-      hints, buttons, messages, the capture overlay and the installer's steps
-- [ ] On an English Windows, everything is English
-- [ ] With a display language Mujina lacks first (French, say) and German after it under
-      Settings › Time & language › Language & region, both windows are German
-- [ ] On a German Windows, the Status page names its checks in German ("Xbox-Modus",
+- [ ] After a fresh install, on a German Windows too, Mujina Settings and Mujina Setup are English
+- [ ] Mujina Settings → Help → *Language of this app* → "Deutsch": menu, pages, hints, buttons,
+      messages and the capture overlay are German at once, and after a restart of the app. Mujina
+      Setup stays English
+- [ ] The same row on "Same as Windows": German on a German Windows, English on an English one. With
+      a display language Mujina lacks first (French, say) and German after it under
+      Settings › Time & language › Language & region, the window is German
+- [ ] In German, the Status page names its checks in German ("Xbox-Modus",
       "Hintergrund-Agent", …); what each check found stays English
-- [ ] On a German Windows, the System page says what Windows allows in German ("Verfügbar. Du
+- [ ] In German, the System page says what Windows allows in German ("Verfügbar. Du
       bist gerade auf dem Desktop.", "Läuft nicht. Er startet mit dem Xbox-Modus …")
 - [ ] Doctor findings and technical error details are English in both
 

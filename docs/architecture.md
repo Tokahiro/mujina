@@ -187,11 +187,10 @@ inside know nothing of Wi-Fi. What runs on which thread, and how idle cost is ch
 
 ## Languages
 
-Mujina Settings and Mujina Setup speak English and German; `mujina`, `mujinactl`, the log and what
-the doctor finds stay English (Mujina Settings names each check by its title in the window's
-language, and its System page shows the sentence a check may have for what it found). Each
-window's texts are gettext catalogs, `lang/<language>/LC_MESSAGES/*.po` in its crate, compiled
-in:
+Mujina Settings speaks English and German, Mujina Setup English only; `mujina`, `mujinactl`, the
+log and what the doctor finds stay English (Mujina Settings names each check by its title in the
+window's language, and its System page shows the sentence a check may have for what it found). Each
+window's texts are gettext catalogs, `lang/<language>/LC_MESSAGES/*.po` in its crate, compiled in:
 
 - **Slint's own texts** are `@tr("…")` in the `.slint` files, looked up by the component they are
   in (msgctxt). Rust passes states and data (`Verdict`, `Notice`, `StepKind`, …), never
@@ -206,10 +205,11 @@ in:
   its descriptor's `catalogs()`. Mujina Settings feeds them all to its `Localizer`, after its own
   catalog; a launcher's or a device's own texts it looks up in that part's catalogs first.
 
-Each app decides its language once at start-up, the same way
-(`mujina_winutil::locale::language`): `interface.language` where Mujina Settings has it, else the
-first of the Windows display languages the app has, else English. The answer goes to
-`slint::select_bundled_translation` and, in Settings, to the `Localizer`.
+Mujina Settings takes its language from `interface.language`: `en` (the default), `de`, or `auto`,
+which is the first of the Windows display languages it has, else English
+(`mujina_winutil::locale::language`). It sets the language at start-up and again when the setting
+changes, in Slint (`slint::select_bundled_translation`) and in the `Localizer`. Mujina Setup always
+chooses English; its German catalog is still compiled in, and `i18n-check` still checks it.
 
 `cargo xtask i18n-check`, in CI, fails when a catalog lacks a text: every `@tr` as
 slint-tr-extractor finds it, with its context, and every `Msg::new("…")` of the crate outside

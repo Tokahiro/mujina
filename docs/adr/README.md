@@ -16,7 +16,7 @@ says what changed and where to read on.
 | [0008](0008-generic-launcher.md) | A generic launcher, configured as data | Accepted; its configuration type in the application ring superseded by [0013](0013-compile-time-launcher-plug-ins.md) |
 | [0009](0009-config-file-stays-the-source-of-truth.md) | `config.toml` stays the source of truth, and tools edit it in place | Accepted; amended in the review of September 2026 (strict reading per key) |
 | [0010](0010-live-reload-by-named-event.md) | A running agent reloads its settings when a named event is signalled | Accepted; the fixed list of settings that wait superseded by [0013](0013-compile-time-launcher-plug-ins.md) |
-| [0011](0011-settings-app.md) | A settings app of its own, built with Slint | Accepted; amended in 0.23.0, 0.26.0, 0.28.0 and stage 9 |
+| [0011](0011-settings-app.md) | A settings app of its own, built with Slint | Accepted; amended in 0.23.0, 0.26.0, 0.28.0, stage 9 and 0.29.0 |
 | [0012](0012-installer.md) | An installer that carries the package | Accepted; amended in stages 1 and 8; how it gets its package and what a release publishes superseded by [0015](0015-package-identity-and-signing.md) |
 | [0013](0013-compile-time-launcher-plug-ins.md) | Launchers and devices are compile-time plug-ins | Accepted (stages 4 and 6); amended in 0.28.0 (no migration of the removed key) |
 | [0014](0014-threads-and-com.md) | Threads and COM | Accepted |
