@@ -5,13 +5,15 @@ use std::sync::LazyLock;
 
 use mujina_adapter_kit::plugin::{DeviceParts, DevicePlugin, DeviceRuntime};
 use mujina_application::device::{ButtonId, DeviceSelection};
+use mujina_application::doctor::Check;
 use mujina_application::ports::{DeviceButtons, KeySender, PortError, PortResult};
 use mujina_domain::chord::TriggerChord;
 use mujina_domain::keys::{HoldTiming, KeyChord};
+use mujina_winutil::process;
 
 use crate::hook::KeyboardHook;
 use crate::sender::{self, Job};
-use crate::{chords_for, descriptors};
+use crate::{checks, chords_for, descriptors};
 
 #[derive(Debug)]
 pub struct KeyboardRuntime;
@@ -53,6 +55,10 @@ impl DeviceRuntime for KeyboardRuntime {
             }),
             sources: vec![Box::new(source)],
         })
+    }
+
+    fn checks(&self, device: &DeviceSelection) -> Vec<Box<dyn Check>> {
+        checks::all(device, process::running_image_names)
     }
 }
 

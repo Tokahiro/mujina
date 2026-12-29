@@ -4,6 +4,8 @@
 # Xbox mode, where Windows itself ignores it.
 id = "onexplayer"
 name = "OneXPlayer (show desktop button)"
+# Without it the button sends nothing; `mujinactl doctor` says when it does not run.
+companion = "OneXConsole.exe"
 
 # Compared with the system's SMBIOS strings, case-insensitively; `*` matches anything.
 [match]

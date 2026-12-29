@@ -7,6 +7,20 @@ All notable changes are listed here. The format follows
 Mujina is published in a new repository, whose history starts during the development of 0.28.0.
 The versions before 0.28.0 are described here but not published any more.
 
+## [Unreleased]
+
+### Added
+
+- The doctor and the Status page of Mujina Settings warn when OneXConsole does not run on a
+  OneXPlayer: without it, the device button sends nothing. Not for a button you captured
+  yourself.
+
+### Fixed
+
+- Mujina Settings took a controller button that was still held when its window came to the front
+  as a new press.
+- Going back to a minimised game or Steam window no longer waits for a program that hangs.
+
 ## [0.29.0] - 2026-09-25
 
 ### Changed
