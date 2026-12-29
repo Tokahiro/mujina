@@ -1,11 +1,12 @@
 # Using Mujina
 
-Enter Xbox mode, and Steam opens. On a OneXPlayer, nothing needs setting up. Everything else is in
+Enter Xbox mode, and Steam opens. On a OneXPlayer, nothing needs setting up, but the desktop button
+works only while OneXConsole runs, because OneXConsole sends its keys. Everything else is in
 **Mujina Settings**, in the Start menu.
 
-Most changes apply at once, also in Xbox mode. A change to the launcher, to Steam's options or to the
-black start screen applies the next time you enter Xbox mode. After each change, a short message says
-which.
+Most changes apply at once, also in Xbox mode. A change to the launcher, to Steam's options or to
+*Black screen while the launcher starts* applies the next time you enter Xbox mode. After each
+change, a short message says which.
 
 ## The pages
 
@@ -17,7 +18,8 @@ Shows whether everything Mujina depends on works, and what it found on the devic
 
 ### Setup
 
-Here you choose what starts in Xbox mode, the device button, and what Mujina fixes in Steam.
+Here you choose what starts in Xbox mode, the device button, and what Mujina fixes in Steam. *Black
+screen while the launcher starts* replaces Xbox mode's own background and is off by default.
 
 ![Mujina Settings, Setup](images/settings-setup.png)
 
@@ -53,6 +55,9 @@ Under *Setup → Your launcher*, choose *Another launcher* and enter its program
 it in Xbox mode, brings it to the front and starts it again after a crash. In the launcher, the
 device button sends `Esc`. Mujina can't tell when a game of that launcher runs.
 
+Mujina does not restart a launcher, Steam included, that ends within 30 seconds of its start, so that
+a broken one can't loop.
+
 ## Change settings by hand
 
 The settings are in a text file, `config.toml`. You can edit it, or change one value from a
@@ -79,3 +84,5 @@ To report a bug:
 2. Make the problem happen again, then run `mujinactl doctor`.
 3. Open an [issue](https://github.com/Tokahiro/mujina/issues/new/choose) and attach `mujina.log`,
    `mujina.log.1` if there is one, and `doctor.txt`.
+
+Report a security problem [in private](../SECURITY.md#reporting-a-vulnerability) instead.
