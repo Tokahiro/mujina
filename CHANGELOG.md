@@ -7,7 +7,7 @@ All notable changes are listed here. The format follows
 Mujina is published in a new repository, whose history starts during the development of 0.28.0.
 The versions before 0.28.0 are described here but not published any more.
 
-## [Unreleased]
+## [0.30.0] - 2026-12-30
 
 ### Added
 
@@ -19,9 +19,14 @@ The versions before 0.28.0 are described here but not published any more.
 
 - Mujina Settings took a controller button that was still held when its window came to the front
   as a new press.
-- Going back to a minimised game or Steam window no longer waits for a program that hangs.
+- Going back to a minimised game or launcher window no longer waits for a program that hangs.
 - The pages of Mujina Settings use the whole width of the window. Before, an empty strip could stay
   on their right.
+
+### Security
+
+- Updated the libraries url, serde_json and pulldown-cmark, whose earlier versions had published
+  vulnerabilities. Mujina does not use the affected functions.
 
 ## [0.29.0] - 2026-09-25
 
