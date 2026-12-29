@@ -20,6 +20,8 @@ The versions before 0.28.0 are described here but not published any more.
 - Mujina Settings took a controller button that was still held when its window came to the front
   as a new press.
 - Going back to a minimised game or Steam window no longer waits for a program that hangs.
+- The pages of Mujina Settings use the whole width of the window. Before, an empty strip could stay
+  on their right.
 
 ## [0.29.0] - 2026-09-25
 
