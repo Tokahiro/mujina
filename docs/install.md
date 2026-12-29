@@ -32,7 +32,9 @@ kind; see [SECURITY.md](../SECURITY.md) for what else Developer Mode changes.
    Developer Mode and trust the certificate.
 3. Enter Xbox mode. Steam opens.
 4. To start in Steam every time you switch the handheld on, turn on *Enter Xbox mode on startup* under
-   *Settings → Gaming → Xbox mode*.
+   *Settings → Gaming → Xbox mode*. Windows then starts other startup apps only when you first go to
+   the desktop. If OneXConsole is one of them, set it to *Start at log in* under
+   *Settings → Apps → Startup*, because the desktop button needs it.
 
 - **Update:** run a newer `Mujina-Setup`. It says which version it replaces, and leaves the
   home app as you had it. A Setup of an older version asks before it replaces a newer one.

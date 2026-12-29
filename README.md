@@ -16,8 +16,8 @@ Windows wants, and starts Steam.
 ## Features
 
 - Xbox mode opens Steam Big Picture. If Steam crashes, Mujina starts it again
-- The OneXPlayer's desktop button opens the Steam menu, or the Steam overlay in a game. From another
-  app it takes you back to Steam or your game
+- In Xbox mode, the OneXPlayer's desktop button opens the Steam menu, or the Steam overlay in a game.
+  From another app it takes you back to Steam or your game
 - Big Picture shows your Wi-Fi network and its signal. Without Mujina, Steam on Windows shows Wi-Fi
   as disconnected
 - Steam's "game is starting" screen stays in front until the game appears
@@ -37,8 +37,8 @@ launchers and devices, and it is more mature.
 - No processor time while nothing happens. Mujina's background process sleeps until Windows reports an
   event. Only when Steam starts or changes does it try to reach Steam, for two minutes at most.
 - No code injected into another program's process, no driver and no Windows service. For the Wi-Fi
-  icon and the "game is starting" screen, Mujina runs small scripts in Steam's interface, through
-  Steam's debugging port. [SECURITY.md](SECURITY.md#while-running) has the risk and the off switch.
+  icon, Steam's menus and the "game is starting" screen, Mujina runs small scripts in Steam's
+  interface, through Steam's debugging port. [SECURITY.md](SECURITY.md#while-running) has the risk and the off switch.
 - One file to install, with nothing else to download.
 
 ## Installation

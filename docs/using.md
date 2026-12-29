@@ -8,8 +8,8 @@ Most changes apply at once, also in Xbox mode. A change to the launcher, to Stea
 *Black screen while the launcher starts* applies the next time you enter Xbox mode. After each
 change, a short message says which.
 
-The desktop button opens the Steam menu, or the Steam overlay in a game. In another app it goes back
-to the game or to Big Picture. On the desktop it still shows the desktop.
+In Xbox mode, the desktop button opens the Steam menu, or the Steam overlay in a game. In another app
+it goes back to the game or to Big Picture. Outside Xbox mode it still shows the desktop.
 
 The Wi-Fi icon only shows the network. You can't change networks in Steam; use Windows for that.
 
