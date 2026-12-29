@@ -61,6 +61,8 @@ device crate has, and one that `[device]` gives a meaning of its own (`auto`, `n
 ```toml
 id = "my-handheld"
 name = "My Handheld (home button)"
+# Optional: the program that sends the buttons' keys; the doctor warns when it does not run.
+companion = "AcmeCenter.exe"
 
 # Compared with the two firmware strings, ignoring case; `*` matches anything.
 [match]
@@ -205,8 +207,9 @@ applies at once.
 ### A doctor check
 
 `mujinactl doctor` and the Status page of Mujina Settings run the checks a runtime returns: a
-device runtime from `checks(&self)`, a launcher runtime from `checks(&self, options:
-&OptionTable)`, with its options as read. A check of the device's own software, in the crate's
+device runtime from `checks(&self, device: &DeviceSelection)`, with the device in use, none while
+its button is switched off; a launcher runtime from `checks(&self, options: &OptionTable)`, with
+its options as read. A check of the device's own software, in the crate's
 `runtime.rs`:
 
 ```rust
@@ -240,7 +243,7 @@ impl Check for Companion {
 and in `impl DeviceRuntime for …`:
 
 ```rust
-fn checks(&self) -> Vec<Box<dyn Check>> {
+fn checks(&self, _device: &DeviceSelection) -> Vec<Box<dyn Check>> {
     vec![Box::new(Companion)]
 }
 ```

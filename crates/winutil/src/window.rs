@@ -24,7 +24,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     GetWindow, GetWindowLongW, GetWindowRect, GetWindowTextLengthW, GetWindowTextW,
     GetWindowThreadProcessId, ICON_BIG, ICON_SMALL, IMAGE_ICON, IsIconic, IsWindowVisible,
     IsZoomed, LR_DEFAULTCOLOR, LoadImageW, SM_CXICON, SM_CXSMICON, SM_CYICON, SM_CYSMICON,
-    SW_RESTORE, SendMessageW, SetForegroundWindow, ShowWindow, WM_SETICON, WS_CAPTION,
+    SW_RESTORE, SendMessageW, SetForegroundWindow, ShowWindowAsync, WM_SETICON, WS_CAPTION,
     WS_EX_APPWINDOW, WS_EX_TOOLWINDOW, WS_THICKFRAME,
 };
 use windows_sys::core::BOOL;
@@ -148,17 +148,26 @@ fn info(window: &WindowSnapshot) -> WindowInfo {
     }
 }
 
-/// Restores and activates the window; works only while this process may set the foreground.
-/// A window already in front counts as success, which Windows may report as refused.
+/// Restores and activates the window; works only while this process may set the foreground. The
+/// restore is posted to the window's own thread, so that a hung program holds nothing up; until
+/// that thread runs it, a second call posts another, which takes a maximised window to its normal
+/// size. So repeat only [`take_foreground`].
 pub fn bring_to_foreground(handle: WindowHandle) -> bool {
     let hwnd = handle.raw();
     // SAFETY: Win32 validates the handle; no pointers are involved.
     unsafe {
         if IsIconic(hwnd) != 0 {
-            ShowWindow(hwnd, SW_RESTORE);
+            ShowWindowAsync(hwnd, SW_RESTORE);
         }
-        SetForegroundWindow(hwnd) != 0 || GetForegroundWindow() == hwnd
     }
+    take_foreground(handle)
+}
+
+/// A window already in front counts as success, which Windows may report as refused.
+fn take_foreground(handle: WindowHandle) -> bool {
+    let hwnd = handle.raw();
+    // SAFETY: Win32 validates the handle; no pointers are involved.
+    unsafe { SetForegroundWindow(hwnd) != 0 || GetForegroundWindow() == hwnd }
 }
 
 /// Marks keystrokes synthesized by Mujina ("MUJI"), so its own keyboard hook lets them be.
@@ -167,9 +176,10 @@ pub const OWN_INPUT_TAG: usize = 0x4D55_4A49;
 /// [`bring_to_foreground`] for a process without the foreground right: taps Alt, as Windows lifts
 /// the restriction for the last input's source. Only on the user's explicit request (ADR-0001).
 pub fn claim_foreground(handle: WindowHandle) -> bool {
-    if bring_to_foreground(handle) {
-        return true;
-    }
+    bring_to_foreground(handle) || take_foreground_by_key_tap(handle)
+}
+
+fn take_foreground_by_key_tap(handle: WindowHandle) -> bool {
     let key = |up: bool| INPUT {
         r#type: INPUT_KEYBOARD,
         Anonymous: INPUT_0 {
@@ -189,7 +199,7 @@ pub fn claim_foreground(handle: WindowHandle) -> bool {
     // The tap is processed asynchronously; give it a few moments to register as our input.
     (0..10).any(|_| {
         std::thread::sleep(std::time::Duration::from_millis(10));
-        bring_to_foreground(handle)
+        take_foreground(handle)
     })
 }
 
@@ -221,7 +231,7 @@ pub enum Focused {
     Directly,
     /// The window shows once the user unlocks.
     BehindLockScreen,
-    /// Through [`claim_foreground`], which may have needed its synthetic key tap.
+    /// After [`claim_foreground`]'s synthetic key tap.
     AfterKeyTap,
 }
 
@@ -235,7 +245,7 @@ pub fn focus_with_fallbacks(handle: WindowHandle) -> Result<Focused, String> {
         return Ok(Focused::BehindLockScreen);
     }
     // Activated for a background process (device button, crash relaunch), it lacks the right.
-    if claim_foreground(handle) {
+    if take_foreground_by_key_tap(handle) {
         return Ok(Focused::AfterKeyTap);
     }
     Err(describe_foreground())

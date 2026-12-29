@@ -779,9 +779,7 @@ fn bring_back(window: &MainWindow) {
     let ours = winutil_window::top_level_windows()
         .into_iter()
         .find(|candidate| candidate.visible && candidate.process_id == own);
-    if let Some(ours) = ours
-        && !winutil_window::bring_to_foreground(ours.handle)
-    {
+    if let Some(ours) = ours {
         // The user pressed the button a moment ago; ADR-0001 covers the synthetic key tap.
         winutil_window::claim_foreground(ours.handle);
     }

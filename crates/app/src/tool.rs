@@ -78,6 +78,7 @@ pub fn catalogs() -> Vec<(&'static str, &'static str)> {
     mujina_application::CATALOGS
         .iter()
         .chain(mujina_adapter_windows::CATALOGS)
+        .chain(mujina_adapter_keyboard::CATALOGS)
         .chain(launchers)
         .chain(devices)
         .copied()

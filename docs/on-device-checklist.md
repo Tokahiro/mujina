@@ -149,6 +149,8 @@ device and note the result (Windows build, device, Steam client version).
 - [ ] On the desktop (agent started with `mujina.exe agent --standalone`): still shows the desktop
 - [ ] `Win`+`D` on a real keyboard still works everywhere
 - [ ] Still works after sleep/resume and after a long session
+- [ ] With OneXConsole closed, `mujinactl doctor` has a `device button` warning that names it;
+      once it runs again, the line says `ok`
 - [ ] `mujina.log` says `device button: LWIN+D` once at start. Under the same settings the agent
       runs one thread more than 0.27.0, whose hook ran on the main thread (`keyboard-hook`,
       ADR-0014): compare
@@ -291,7 +293,8 @@ press, and the agent's `cost:` line after an idle session.
 - [ ] Every row of every page is reachable with the controller, including text fields (A starts
       editing) and the log (up/down scroll it)
 - [ ] Starting the app a second time brings the open window forward, no second window
-- [ ] While Big Picture is in front, controller presses do nothing in the app
+- [ ] While Big Picture is in front, controller presses do nothing in the app; A still held as the
+      app comes to the front presses nothing either
 - [ ] Close returns to Big Picture; the device button inside the app also leads back to it
 - [ ] Device button → Capture: an overlay asks for the button and the controller does nothing
       else meanwhile. Press the button: even if it shows the desktop, the app comes back with

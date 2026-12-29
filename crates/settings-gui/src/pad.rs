@@ -43,20 +43,25 @@ const PRESSES: [(u16, Action); 8] = [
 
 #[derive(Debug, Default)]
 pub struct Navigator {
-    previous: u16,
+    /// What was held at the last look; `None` before the first.
+    previous: Option<u16>,
     repeat_at: Option<Instant>,
 }
 
 impl Navigator {
+    /// Forgets the controller; what is held at the next look is no press.
     pub fn reset(&mut self) {
         *self = Self::default();
     }
 
-    /// What changed since the last call. `state` is buttons and left stick, `None` without a
-    /// controller.
+    /// What changed since the last call; the first one only takes in what is held. `state` is
+    /// buttons and left stick, `None` without a controller.
     pub fn update(&mut self, state: Option<(u16, i16, i16)>, now: Instant) -> Vec<Action> {
         let current = state.map_or(0, |(buttons, x, y)| buttons | stick_directions(x, y));
-        let pressed = current & !self.previous;
+        let Some(previous) = self.previous.replace(current) else {
+            return Vec::new();
+        };
+        let pressed = current & !previous;
         let mut actions: Vec<Action> = PRESSES
             .iter()
             .filter(|(bit, _)| pressed & bit != 0)
@@ -66,7 +71,7 @@ impl Navigator {
         let held = current & DIRECTIONS;
         if held == 0 {
             self.repeat_at = None;
-        } else if held != self.previous & DIRECTIONS {
+        } else if held != previous & DIRECTIONS {
             self.repeat_at = Some(now + REPEAT_DELAY);
         } else if self.repeat_at.is_some_and(|at| now >= at) {
             actions.extend(
@@ -77,7 +82,6 @@ impl Navigator {
             );
             self.repeat_at = Some(now + REPEAT_EVERY);
         }
-        self.previous = current;
         actions
     }
 }
@@ -102,6 +106,13 @@ fn stick_directions(x: i16, y: i16) -> u16 {
 mod tests {
     use super::*;
 
+    /// One that has seen a controller at rest.
+    fn navigator() -> Navigator {
+        let mut navigator = Navigator::default();
+        assert!(navigator.update(pad(0), Instant::now()).is_empty());
+        navigator
+    }
+
     // Shaped like `Navigator::update`'s argument, which is `None` without a controller.
     #[allow(clippy::unnecessary_wraps)]
     fn pad(buttons: u16) -> Option<(u16, i16, i16)> {
@@ -110,7 +121,7 @@ mod tests {
 
     #[test]
     fn a_press_is_one_action_until_released() {
-        let mut navigator = Navigator::default();
+        let mut navigator = navigator();
         let now = Instant::now();
         assert_eq!(navigator.update(pad(A), now), [Action::Activate]);
         assert!(
@@ -127,7 +138,7 @@ mod tests {
 
     #[test]
     fn a_held_direction_repeats_after_a_delay() {
-        let mut navigator = Navigator::default();
+        let mut navigator = navigator();
         let start = Instant::now();
         assert_eq!(navigator.update(pad(DOWN), start), [Action::Down]);
         let early = start + Duration::from_millis(300);
@@ -152,7 +163,7 @@ mod tests {
 
     #[test]
     fn the_stick_works_like_the_d_pad() {
-        let mut navigator = Navigator::default();
+        let mut navigator = navigator();
         let now = Instant::now();
         assert_eq!(navigator.update(Some((0, 0, 30_000)), now), [Action::Up]);
         assert!(
@@ -163,18 +174,37 @@ mod tests {
     }
 
     #[test]
-    fn shoulders_turn_pages_and_nothing_is_held_after_a_reset() {
-        let mut navigator = Navigator::default();
+    fn shoulders_turn_pages() {
+        let mut navigator = navigator();
         let now = Instant::now();
         assert_eq!(
             navigator.update(pad(SHOULDER_RIGHT), now),
             [Action::NextPage]
         );
-        navigator.reset();
-        assert_eq!(
-            navigator.update(pad(SHOULDER_RIGHT), now),
-            [Action::NextPage]
-        );
         assert!(navigator.update(None, now).is_empty());
+    }
+
+    #[test]
+    fn what_was_held_before_the_window_came_to_the_front_is_no_press() {
+        let mut navigator = Navigator::default();
+        let start = Instant::now();
+        // Steam's A that started the app, still down.
+        assert!(navigator.update(pad(A), start).is_empty());
+        assert!(navigator.update(pad(A), start).is_empty());
+        assert!(navigator.update(pad(0), start).is_empty());
+        assert_eq!(navigator.update(pad(A), start), [Action::Activate]);
+
+        navigator.reset();
+        assert!(navigator.update(pad(A | DOWN), start).is_empty());
+        let later = start + REPEAT_DELAY * 2;
+        assert!(
+            navigator.update(pad(A | DOWN), later).is_empty(),
+            "a direction held since then does not repeat either"
+        );
+        assert_eq!(
+            navigator.update(pad(A | DOWN | B), later),
+            [Action::Back],
+            "another button is a press"
+        );
     }
 }
