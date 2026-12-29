@@ -67,7 +67,7 @@ body:
     attributes:
       label: Mujina version
       description: What `mujinactl version` shows, if Mujina is installed.
-      placeholder: mujinactl 0.27.0
+      placeholder: mujinactl 0.29.0
   - type: textarea
     id: notes
     attributes:

@@ -2,115 +2,75 @@
 
 # Mujina 狢
 
-Mujina makes a Windows 11 handheld start like a console. It registers as the home app of Xbox
-mode (Windows' "full screen experience") and opens **Steam Big Picture** in its place, so the
-device boots straight into Steam.
+[![CI](https://github.com/Tokahiro/mujina/actions/workflows/ci.yml/badge.svg)](https://github.com/Tokahiro/mujina/actions/workflows/ci.yml)
 
-> A *mujina* (狢) is a shapeshifter from Japanese folklore. It takes another form to get into
-> places it could not enter otherwise. Windows only accepts a "gaming home app" as the Xbox mode
-> home, so Mujina takes that form and starts Steam instead.
+Mujina makes a Windows 11 handheld start straight into Steam. It registers as the home app of Xbox
+mode, Windows' full screen mode for gaming, and opens Steam Big Picture. It is written in Rust. The
+name, 狢, is a shapeshifter from Japanese folklore: Mujina takes the shape of the home app that
+Windows wants, and starts Steam.
 
-> [!NOTE]
-> Mujina is young and tested on one device, a OneXPlayer 3. Other handhelds work, but their
-> extra button needs a profile or a one-time capture in the settings.
+![Mujina Settings, the Status page: everything Mujina needs is in order, all 10 checks passed. Below are the handheld, its button, the launcher and the Wi-Fi icon fix.](docs/images/settings-status.png)
 
-## Why Mujina
-
-I got a OneXPlayer 3 and wanted it to work like SteamOS: turn it on, Steam opens. [AnyFSE] and
-[OmniConsole] already do this for Xbox mode, but neither fit my device and setup completely. So
-I wrote my own, heavily inspired by them. **I recommend AnyFSE for most people:** more people
-use it, it supports more launchers and devices, and it is more mature.
-
-What Mujina does differently:
-
-- **Steam only.** Other launchers can be started, but most features need Steam,
-  such as the Wi-Fi icon and the device button.
-- **No idle cost.** No polling: it waits on Windows events and uses almost no CPU while idle.
-- **Nothing inside other programs.** No code injection, no reading other processes' memory, no
-  driver, no service.
-- **One file.** Written in Rust. One signed installer, no runtime needed.
+*Mujina Settings on a OneXPlayer 3. In daily use you see Steam, not Mujina.*
 
 ## Features
 
-| Feature | What it does |
-|---|---|
-| **Boot into Steam** | Starts Big Picture, or switches a running Steam to it, and gives it focus. Restarts it if it crashes. |
-| **Device button** | The OneXPlayer "show desktop" button opens the Steam menu, or the Steam overlay in a game. Elsewhere in Xbox mode it goes back to the game or to Big Picture. On the desktop it still shows the desktop. |
-| **Wi-Fi icon** | Big Picture on Windows shows Wi-Fi as disconnected (a Steam bug). Mujina shows the real network and signal. Only cosmetic: Wi-Fi works either way, and you still can't change networks in Steam. The empty icon just bothered me. |
-| **Loading screens** | Optionally a black screen while Steam starts, and Steam's "game is starting" screen kept in front while a game loads. |
-| **Mujina Settings** | Works with touch and the controller, full screen in Xbox mode. Changes apply without leaving Xbox mode. |
+- Xbox mode opens Steam Big Picture. If Steam crashes, Mujina starts it again
+- In Xbox mode, the OneXPlayer's desktop button opens the Steam menu, or the Steam overlay in a game.
+  From another app it takes you back to Steam or your game
+- Big Picture shows your Wi-Fi network and its signal. Without Mujina, Steam on Windows shows Wi-Fi
+  as disconnected
+- Steam's "game is starting" screen stays in front until the game appears
+- Settings for touch and controller, in English and German
 
-## Install
+Mujina is tested only on the OneXPlayer 3, whose button needs OneXConsole running. On another
+handheld, you can teach it an extra button that sends a key combination. Mujina can start
+another launcher, but the Wi-Fi icon, the overlay and the "game is starting" screen need Steam.
 
-You need Windows 11 24H2 or later with Xbox mode, and Steam. Windows turns Xbox mode on only
-for some handhelds; on others, unlock it first, for example with the
-[Xbox Full Screen Experience Tool].
+I wrote Mujina because I wanted my OneXPlayer 3 to work like SteamOS. It is heavily inspired by
+[AnyFSE] and [OmniConsole]. I recommend AnyFSE for most people: more people use it, it supports more
+launchers and devices, and it is more mature.
 
-1. Download `Mujina-Setup-vX.Y.Z.exe` from the [releases] and run it. If SmartScreen warns,
-   choose *More info → Run anyway* (Mujina uses its own certificate).
-2. Choose **Install**. The first time, Windows asks for administrator rights once, to turn on
-   Developer Mode and trust the certificate. Every tool of this kind needs Developer Mode.
-3. Enter Xbox mode. Steam opens.
+## Goals
 
-To update, run a newer Setup. To uninstall: Mujina Settings → *System* → **Remove Mujina**.
-[docs/install.md](docs/install.md) has the details: why Developer Mode, the quiet install and
-its exit codes, the location prompt, and what to do when Smart App Control blocks Setup.
+- Switch the handheld on and be in Steam, without seeing the desktop.
+- No processor time while nothing happens. Mujina's background process sleeps until Windows reports an
+  event. Only when Steam starts or changes does it try to reach Steam, for two minutes at most.
+- No code injected into another program's process, no driver and no Windows service. For the Wi-Fi
+  icon, Steam's menus and the "game is starting" screen, Mujina runs small scripts in Steam's
+  interface, through Steam's debugging port. [SECURITY.md](SECURITY.md#while-running) has the risk
+  and the off switch.
+- One file to install, with nothing else to download.
 
-## Settings
+## Installation
 
-A supported device needs no settings. For everything else, open **Mujina Settings** from the
-Start menu: *Status*, *Setup* (launcher, device button with *Capture*, fixes), *System* (home
-app, what Windows allows) and *Help* (log, language). Every change is saved at once, and a short
-message says whether it applies now or the next time you enter Xbox mode.
+Mujina needs Steam and an x64 PC with Windows 11 24H2 or later that has "Choose home app" under
+Settings > Gaming > Xbox mode. Windows shows it
+[only on handhelds](https://support.microsoft.com/en-us/servicing/os/windows/docs/2025/10/windows-gaming-full-screen-experience).
+Elsewhere, the [Xbox Full Screen Experience Tool] can unlock it, but read its warning first.
 
-![Mujina Settings, the Status page](docs/images/settings-status.png)
+1. Download `Mujina-Setup-vX.Y.Z.exe` from the [latest release] and run it. If SmartScreen warns,
+   choose "More info", then "Run anyway".
+2. Choose "Install". Windows asks for administrator rights once.
+3. Enter Xbox mode. Steam opens. To start like this every time, turn on "Enter Xbox mode on startup"
+   in the Xbox mode settings.
 
-- **More pages:** [docs/screenshots.md](docs/screenshots.md).
-- **In Xbox mode:** add `mujina-settings.exe` from `%LOCALAPPDATA%\Microsoft\WindowsApps` to
-  Steam as a non-Steam game (the *System* page shows the full path). It opens full screen and
-  works with the controller.
-- **By hand:** edit the plain `config.toml`, or run
-  `mujinactl config set launcher.steam.wifi_indicator false`. The doctor reports mistakes, and
-  they never stop Steam from starting.
-- **Another device:** if its extra button sends a key combination, *Capture* is all it takes.
-  For a built-in profile, see [docs/new-device.md](docs/new-device.md) or open a
-  [device report](https://github.com/Tokahiro/mujina/issues/new/choose).
+To update, run a newer Setup. To uninstall, open Mujina Settings > System and choose "Remove Mujina".
 
-## Troubleshooting
+> [!WARNING]
+> Setup turns on Windows' Developer Mode and makes Windows trust Mujina's certificate. Both stay when
+> you uninstall Mujina. Read [SECURITY.md](SECURITY.md) first.
 
-```
-mujinactl doctor    # checks everything Mujina depends on, also writes doctor.txt
-mujinactl paths     # where the config, log and doctor.txt are
-```
+## Documentation
 
-For a bug report, switch on *Write down everything* (Mujina Settings → Help, or
-`mujinactl config set logging.level debug`), reproduce the problem, and attach `mujina.log`
-(and `mujina.log.1`, if there is one) and `doctor.txt` to an
-[issue](https://github.com/Tokahiro/mujina/issues).
-
-## Building
-
-Rust, in the version `rust-toolchain.toml` pins. Every crate builds and tests on any OS, the
-Windows parts only on Windows; the package needs the Windows SDK (`makeappx`, `signtool`).
-
-```
-rustup toolchain install
-cargo test --locked --workspace
-cargo xtask arch-check
-cargo xtask i18n-check
-cargo xtask package
-```
-
-`cargo xtask dist --pfx <file>` builds what a release publishes, signed with a development
-certificate of your own ([CONTRIBUTING.md](CONTRIBUTING.md#a-release-shaped-build)).
-`cargo xtask new-launcher <id>` and `cargo xtask new-device <id>` start a launcher or a device.
-
-[CONTRIBUTING.md](CONTRIBUTING.md) has the ground rules and workflow. The rest is in
-[docs/](docs): [architecture](docs/architecture.md), [decisions](docs/adr/README.md),
-[a new launcher](docs/new-launcher.md), [a new device](docs/new-device.md),
-[on-device tests](docs/on-device-checklist.md) and [signing](docs/signing.md).
-[SECURITY.md](SECURITY.md) says what Mujina changes on your system and how to report a
-vulnerability; [CHANGELOG.md](CHANGELOG.md) lists every release.
+- [Using Mujina](docs/using.md), also when something doesn't work
+- [Installing Mujina](docs/install.md), also when Windows blocks Setup
+- [What Mujina changes on your system](SECURITY.md#what-mujina-changes-on-your-system) and
+  [reporting a vulnerability](SECURITY.md#reporting-a-vulnerability)
+- [Building, testing and code rules](CONTRIBUTING.md) and [architecture](docs/architecture.md)
+- [Adding a device](docs/new-device.md) and [adding a launcher](docs/new-launcher.md)
+- [Tests on a device](docs/on-device-checklist.md) and [signing](docs/signing.md)
+- [Decisions (ADRs)](docs/adr/README.md) and [changelog](CHANGELOG.md)
 
 ## AI use
 
@@ -123,15 +83,16 @@ engineer, not a designer, so Claude definitely helped me with the design.
 
 ## License
 
-[MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), at your option. Third-party notices are in
-[NOTICE](NOTICE). Mujina is not affiliated with Valve, Microsoft or any device manufacturer.
+[MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), at your option. [NOTICE](NOTICE) names the
+fonts, icons and other third-party material. Mujina is not affiliated with Valve, Microsoft or
+One-Netbook (OneXPlayer).
 
-Mujina Settings and Mujina Setup are built with [Slint](https://slint.dev), under its
-royalty-free licence, which asks for this badge:
+Mujina Settings and Mujina Setup are built with [Slint](https://slint.dev), under its royalty-free
+license, which asks for this badge:
 
 <a href="https://slint.dev"><img src="https://slint.dev/logo/MadeWithSlint-logo-whitebg.png" height="80" alt="Made with Slint"></a>
 
 [AnyFSE]: https://github.com/ashpynov/AnyFSE
 [OmniConsole]: https://github.com/8bit2qubit/OmniConsole
 [Xbox Full Screen Experience Tool]: https://github.com/8bit2qubit/XboxFullScreenExperienceTool
-[releases]: https://github.com/Tokahiro/mujina/releases
+[latest release]: https://github.com/Tokahiro/mujina/releases/latest

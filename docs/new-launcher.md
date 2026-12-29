@@ -70,7 +70,7 @@ English elsewhere in Mujina does not decide their German.
 Still to come, so that nobody is surprised:
 
 - **undoing** what your runtime changes outside Mujina (a file in the launcher's folder) when an
-  option is switched off (leftover-1). Record such files the way Steam's marker is recorded
+  option is switched off. Record such files the way Steam's marker is recorded
   (`HKCU\Software\Mujina\Created`), so that uninstalling removes them;
 - the **System page** lists the checks `SYSTEM_CHECKS` in `crates/app/src/tool.rs` names, the
   core ones and Steam's location permission; your checks show on the Status page. Its hint on

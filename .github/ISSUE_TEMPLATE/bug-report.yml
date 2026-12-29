@@ -46,7 +46,7 @@ body:
     attributes:
       label: Mujina version
       description: What `mujinactl version` shows (for Mujina Setup, the version in its file name).
-      placeholder: mujinactl 0.27.0
+      placeholder: mujinactl 0.29.0
     validations:
       required: true
   - type: input

@@ -1,6 +1,17 @@
 # Installing Mujina
 
-The short version is in the [README](../README.md#install). This page has the details.
+The short version is in the [README](../README.md#installation). This page has the details.
+
+## Which PCs can use it
+
+Mujina needs an x64 PC with Windows 11 24H2 or later, and a Windows that lets you choose the home app
+of Xbox mode. Look for *Choose home app* under *Settings → Gaming → Xbox mode*. Microsoft offers it on
+gaming handhelds; other PCs have only a switch that turns Xbox mode on, and in some markets there is no
+Xbox mode at all
+([Microsoft](https://support.microsoft.com/en-us/servicing/os/windows/docs/2025/10/windows-gaming-full-screen-experience)).
+Where the choice is missing, the
+[Xbox Full Screen Experience Tool](https://github.com/8bit2qubit/XboxFullScreenExperienceTool) can
+unlock it. It is not part of Mujina and changes Windows deeply, so read its warning first.
 
 ## Developer Mode
 
@@ -20,6 +31,10 @@ kind; see [SECURITY.md](../SECURITY.md) for what else Developer Mode changes.
 2. Choose **Install**. The first time, Windows asks for administrator rights once, to turn on
    Developer Mode and trust the certificate.
 3. Enter Xbox mode. Steam opens.
+4. To start in Steam every time you switch the handheld on, turn on *Enter Xbox mode on startup* under
+   *Settings → Gaming → Xbox mode*. Windows then starts other startup apps only when you first go to
+   the desktop. If OneXConsole is one of them, set it to *Start at log in* under
+   *Settings → Apps → Startup*, because the desktop button needs it.
 
 - **Update:** run a newer `Mujina-Setup`. It says which version it replaces, and leaves the
   home app as you had it. A Setup of an older version asks before it replaces a newer one.

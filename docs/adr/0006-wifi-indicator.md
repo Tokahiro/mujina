@@ -3,7 +3,7 @@
 Status: accepted; where it lives changed in stage 5 (ADR-0013, ADR-0014): the whole feature is the
 Steam adapter's. The WLAN reader feeds the `steam-ui` worker directly instead of waking the agent,
 the hysteresis is the adapter's rather than the domain's, and the same worker also carries out the
-device button's direct menu presses, over a second session of their own. Still to do (rings-4):
+device button's direct menu presses, over a second session of their own. Still to do:
 since only that worker keeps a link, the direct menus need the Wi-Fi fix on as well as `ui_link`;
 with the fix off the device button opens Steam's menus by their shortcuts. They should need only
 `ui_link`, once the worker can run without the Wi-Fi hook and without a thread more.

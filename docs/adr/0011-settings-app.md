@@ -1,6 +1,6 @@
 # ADR-0011: A settings app of its own, built with Slint
 
-Status: accepted; amended in 0.23.0, 0.26.0, 0.28.0 and stage 9 (the *Amended* paragraphs
+Status: accepted; amended in 0.23.0, 0.26.0, 0.28.0, stage 9 and 0.29.0 (the *Amended* paragraphs
 below)
 
 ## Context
@@ -82,6 +82,10 @@ like Windows 11 without a lot of styling), and Slint.
   but for a check that also says it in a sentence for people (`Finding::summary`), which the
   System page shows in that language. `cargo xtask i18n-check` keeps the catalogs complete
   ([architecture.md](../architecture.md#languages)).
+
+  *Amended in 0.29.0:* English is the default, whatever the Windows display language.
+  `interface.language` can be `de`, or `auto`, which follows Windows as described above. Mujina
+  Setup is always English.
 
 ## Consequences
 

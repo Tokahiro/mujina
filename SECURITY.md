@@ -124,8 +124,9 @@ keys sent by a program with administrator rights cannot be held back.
 
 ### Never
 
-Code injection, reading or writing other processes' memory, drivers, services, network traffic
-beyond `127.0.0.1`.
+Code injection into other processes, reading or writing their memory, drivers, services, network
+traffic beyond `127.0.0.1`. The scripts Mujina runs in Steam's interface go through Steam's
+debugging port (above).
 
 ## Reporting a vulnerability
 
