@@ -74,12 +74,8 @@ To update, run a newer Setup. To uninstall, open Mujina Settings > System and ch
 
 ## AI use
 
-Of course I use AI, like every other tool that helps me develop. Algorithms have helped with
-coding for a long time: autocomplete, refactoring tools, linters, formatters, the compiler's
-"did you mean …?". To me, coding agents are the next step of the same thing. I also ask an AI
-chat to find things and help me debug (sorry, Stack Overflow), to name things (I hate naming
-things), and to write commits and docs, which dyslexia doesn't make easier. I am a software
-engineer, not a designer, so Claude definitely helped me with the design.
+[How I use AI](https://github.com/Tokahiro/Tokahiro/blob/main/AI.md) covers all my projects. I am a
+software engineer, not a designer, so Claude definitely helped me with Mujina's design.
 
 ## License
 
