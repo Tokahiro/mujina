@@ -27,7 +27,7 @@ mujina-app = { path = "crates/app" }
 lexopt = "0.3"
 log = "0.4"
 # The .po reader of Slint's build (i-slint-compiler); xtask's i18n-check reads catalogs with it.
-rspolib = "0.1.2"
+rspolib = "0.2.0"
 serde = "1"
 serde_json = "1"
 # Only in Mujina Settings and Mujina Setup (ADR-0011); never linked into mujina.exe.
