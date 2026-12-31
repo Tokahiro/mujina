@@ -40,7 +40,7 @@ toml = "1.1"
 # Comment-preserving edits of config.toml; of the same release as `toml`, whose parser it shares.
 toml_edit = "0.25"
 tungstenite = { version = "0.30", default-features = false }
-windows-sys = "0.61"
+windows-sys = "0.101"
 
 [workspace.lints.rust]
 unsafe_op_in_unsafe_fn = "deny"
